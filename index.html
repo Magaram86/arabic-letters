@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f2e9">
+  <title>Арабский с букв</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="data.js"></script>
+  <script defer src="learning.js"></script>
+  <script defer src="cards.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand"><span class="brand-mark arabic" lang="ar" dir="rtl" aria-hidden="true">ب</span> Арабский с букв</div>
+  </header>
+
+  <nav class="site-nav" aria-label="Разделы приложения">
+    <button id="open-home" type="button" aria-current="page">Уроки</button>
+    <button id="open-alphabet" type="button">Алфавит</button>
+    <button id="open-words" type="button">Слова</button>
+  </nav>
+
+  <main id="main">
+    <div id="home-view" class="screen home-layout">
+      <section class="home-main" aria-labelledby="home-title">
+        <div class="home-intro">
+          <h1 id="home-title" tabindex="-1">От букв к словам</h1>
+          <p>Освойте арабский алфавит за семь коротких уроков.</p>
+          <div class="home-actions">
+            <button class="primary-button" id="continue-learning" type="button">Начать урок 1</button>
+            <button class="text-button" id="review-shortcut" type="button" hidden>Повторить трудные</button>
+          </div>
+        </div>
+        <h2 class="section-title">Уроки</h2>
+        <ol id="lesson-list" class="lesson-list"></ol>
+      </section>
+      <aside class="progress-panel" aria-labelledby="progress-title">
+        <h2 id="progress-title">Ваш прогресс</h2>
+        <dl class="stats">
+          <div><dt>Букв выучено</dt><dd id="mastered-count">0 из 28</dd></div>
+          <div><dt>Дней подряд</dt><dd id="streak-count">0</dd></div>
+        </dl>
+        <h3>Трудные буквы</h3>
+        <p id="hard-empty">Здесь появятся буквы, в которых вы ошиблись.</p>
+        <div id="hard-list" class="letter-strip" dir="rtl"></div>
+        <button class="secondary-button" id="review-start" type="button" hidden>Повторить трудные</button>
+        <button class="text-button" id="reset-progress" type="button" hidden>Начать заново</button>
+      </aside>
+    </div>
+
+    <div id="cards-view" class="screen cards-layout" hidden>
+      <section class="study" aria-labelledby="study-title">
+        <div class="intro">
+          <h1 id="study-title" tabindex="-1">Карточки</h1>
+          <p>Откройте карточку, чтобы увидеть название буквы и её формы в слове.</p>
+        </div>
+
+        <div class="position" aria-hidden="true">
+          <span id="position-label">Буква 1 из 28</span>
+          <progress id="position-bar" max="28" value="1"></progress>
+        </div>
+
+        <button class="letter-card" id="letter-card" type="button" aria-expanded="false" aria-controls="letter-details">
+          <span class="arabic main-letter" id="main-letter" lang="ar" dir="rtl">ا</span>
+          <span class="card-action" id="card-action">Показать название и формы</span>
+        </button>
+
+        <section id="letter-details" class="details" aria-labelledby="letter-name" hidden>
+          <h2 id="letter-name"></h2>
+          <p id="joining-note" class="joining-note" hidden>Эта буква не соединяется со следующей.</p>
+          <dl id="letter-forms" class="forms"></dl>
+        </section>
+
+        <nav class="card-nav" aria-label="Листание карточек">
+          <button id="previous" type="button"><span aria-hidden="true">←</span> Назад</button>
+          <button id="next" type="button">Далее <span aria-hidden="true">→</span></button>
+        </nav>
+        <button class="primary-button start-test" id="start-test" type="button" hidden>Начать тест · 12 вопросов</button>
+        <p class="visually-hidden" id="announcement" role="status"></p>
+      </section>
+
+      <section class="alphabet" id="alphabet" aria-labelledby="alphabet-title">
+        <h2 id="alphabet-title">Весь алфавит</h2>
+        <p>Выберите букву, чтобы открыть её карточку.</p>
+        <div class="alphabet-grid" id="alphabet-grid" dir="rtl"></div>
+      </section>
+    </div>
+
+    <section id="quiz-view" class="screen narrow" aria-labelledby="quiz-title" hidden>
+      <h1 id="quiz-title" tabindex="-1"></h1>
+      <p class="exercise-position" id="quiz-position"></p>
+      <div class="exercise-card">
+        <h2 id="quiz-instruction" tabindex="-1"></h2>
+        <p id="quiz-prompt" class="exercise-prompt"></p>
+      </div>
+      <div id="quiz-options" class="options" aria-label="Варианты ответа"></div>
+      <div id="quiz-feedback" class="feedback" aria-live="polite"></div>
+      <button id="quiz-next" class="primary-button exercise-next" type="button" hidden>Дальше</button>
+    </section>
+
+    <section id="result-view" class="screen narrow result-panel" aria-labelledby="result-title" hidden>
+      <h1 id="result-title" tabindex="-1"></h1>
+      <p class="result-score" id="result-score"></p>
+      <p id="result-note"></p>
+      <button class="primary-button" id="result-next" type="button"></button>
+      <button class="text-button" id="result-home" type="button">К списку уроков</button>
+    </section>
+
+    <section id="words-view" class="screen words-screen" aria-labelledby="words-title" hidden>
+      <h1 id="words-title" tabindex="-1">Первые слова</h1>
+      <p id="words-locked">Слова откроются, когда вы пройдёте все семь уроков.</p>
+      <div id="words-content" hidden>
+        <p class="words-intro">Прочитайте слово справа налево. Нажмите на карточку, чтобы увидеть перевод.</p>
+        <button class="primary-button" id="word-practice" type="button">Найди букву в слове</button>
+        <div class="words-grid" id="words-grid"></div>
+      </div>
+    </section>
+
+    <section id="practice-view" class="screen narrow" aria-labelledby="practice-title" hidden>
+      <h1 id="practice-title" tabindex="-1">Найди букву в слове</h1>
+      <p class="exercise-position" id="practice-position"></p>
+      <div class="exercise-card">
+        <h2 id="practice-instruction" tabindex="-1"></h2>
+        <p id="practice-word" class="exercise-prompt arabic" lang="ar" dir="rtl"></p>
+        <div id="practice-breakdown" class="letter-strip" dir="rtl" hidden></div>
+      </div>
+      <div id="practice-options" class="options" aria-label="Варианты ответа"></div>
+      <div id="practice-feedback" class="feedback" aria-live="polite"></div>
+      <button id="practice-next" class="primary-button exercise-next" type="button" hidden>Следующее слово</button>
+    </section>
+
+    <p id="storage-warning" class="storage-warning" role="status" hidden>На этом устройстве не удалось сохранить прогресс. Пока вкладка открыта, можно продолжать заниматься.</p>
+  </main>
+
+  <dialog id="reset-dialog" aria-labelledby="reset-title">
+    <form method="dialog">
+      <h2 id="reset-title">Удалить прогресс?</h2>
+      <p>Пройденные уроки, серия дней и текущий тест будут сброшены.</p>
+      <div class="dialog-actions">
+        <button class="secondary-button" value="cancel" autofocus>Отмена</button>
+        <button class="danger-button" value="reset">Удалить</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
