@@ -16,6 +16,7 @@ function saveProgress() {
 }
 
 function showView(view, section, heading) {
+  if (view !== 'cards') stopLetterAudio();
   currentView = view;
   for (const name of viewNames) byId(name + '-view').hidden = name !== view;
   for (const name of ['home', 'alphabet', 'words']) {
@@ -86,6 +87,7 @@ function openCards(ids = allLetterIds, index = ids[0], lesson = null) {
   start.textContent = progress.quiz?.lesson === lesson ? 'Продолжить тест' : 'Начать тест · 12 вопросов';
   start.onclick = () => openQuiz(lesson, ids);
   showView('cards', lesson === null ? 'alphabet' : 'home', 'study-title');
+  pronounceLetter(index, true);
 }
 
 function openLesson(lesson) {
@@ -326,6 +328,9 @@ byId('reset-dialog').addEventListener('close', event => {
   practice = null;
   saveProgress();
   openHome();
+});
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) stopLetterAudio();
 });
 window.addEventListener('focus', () => {
   if (currentView === 'home') byId('streak-count').textContent = currentStreak(progress.activity);

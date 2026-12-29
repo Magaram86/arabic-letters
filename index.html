@@ -3,17 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f6f2e9">
+  <meta name="theme-color" content="#f7f5ee">
+  <script src="theme.js"></script>
   <title>Арабский с букв</title>
   <link rel="stylesheet" href="style.css">
   <script defer src="data.js"></script>
   <script defer src="learning.js"></script>
+  <script defer src="letter-audio.js"></script>
   <script defer src="cards.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
   <header class="site-header">
     <div class="brand"><span class="brand-mark arabic" lang="ar" dir="rtl" aria-hidden="true">ب</span> Арабский с букв</div>
+    <button class="theme-switch" id="theme-switch" type="button" aria-label="Тёмная тема" aria-pressed="false">
+      <span class="theme-track" aria-hidden="true"><span>☀</span><span>☾</span></span>
+    </button>
   </header>
 
   <nav class="site-nav" aria-label="Разделы приложения">
@@ -26,6 +31,7 @@
     <div id="home-view" class="screen home-layout">
       <section class="home-main" aria-labelledby="home-title">
         <div class="home-intro">
+          <span class="hero-letter arabic" lang="ar" dir="rtl" aria-hidden="true">ض</span>
           <h1 id="home-title" tabindex="-1">От букв к словам</h1>
           <p>Освойте арабский алфавит за семь коротких уроков.</p>
           <div class="home-actions">
@@ -54,7 +60,7 @@
       <section class="study" aria-labelledby="study-title">
         <div class="intro">
           <h1 id="study-title" tabindex="-1">Карточки</h1>
-          <p>Откройте карточку, чтобы увидеть название буквы и её формы в слове.</p>
+          <p>Послушайте название буквы и откройте её формы в слове.</p>
         </div>
 
         <div class="position" aria-hidden="true">
@@ -66,6 +72,17 @@
           <span class="arabic main-letter" id="main-letter" lang="ar" dir="rtl">ا</span>
           <span class="card-action" id="card-action">Показать название и формы</span>
         </button>
+        <div class="pronunciation-bar">
+          <button id="play-letter" class="listen-button" type="button">
+            <span class="sound-icon" aria-hidden="true"></span>
+            <span id="play-letter-label">Послушать</span>
+          </button>
+          <label class="autoplay-control">
+            <input id="letter-autoplay" type="checkbox" checked>
+            <span>Автоозвучка</span>
+          </label>
+        </div>
+        <p id="audio-error" class="audio-error" role="status" hidden></p>
 
         <section id="letter-details" class="details" aria-labelledby="letter-name" hidden>
           <h2 id="letter-name"></h2>
@@ -133,6 +150,10 @@
 
     <p id="storage-warning" class="storage-warning" role="status" hidden>На этом устройстве не удалось сохранить прогресс. Пока вкладка открыта, можно продолжать заниматься.</p>
   </main>
+
+  <footer class="site-footer">
+    <a href="audio-credits.html">Источник озвучки</a>
+  </footer>
 
   <dialog id="reset-dialog" aria-labelledby="reset-title">
     <form method="dialog">

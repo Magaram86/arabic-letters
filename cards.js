@@ -16,6 +16,8 @@ const alphabetGrid = document.querySelector('#alphabet-grid');
 
 let activeIndex = 0;
 let currentCardIds = allLetterIds;
+const cardMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let letterAnimation;
 
 const alphabetButtons = letters.map(({ symbol }, index) => {
   const button = document.createElement('button');
@@ -49,6 +51,13 @@ function showLetter(index, announce = true) {
   activeIndex = index;
   const { symbol, name, joinsNext } = letters[index];
 
+  if (announce && !cardMotion.matches) {
+    letterAnimation?.cancel();
+    letterAnimation = mainLetter.animate(
+      [{ opacity: 0.25, transform: 'translateY(12px) scale(.93)' }, { opacity: 1, transform: 'none' }],
+      { duration: 300, easing: 'cubic-bezier(.2,.8,.2,1)' },
+    );
+  }
   oldButton.removeAttribute('aria-current');
   alphabetButtons[index].setAttribute('aria-current', 'true');
   mainLetter.textContent = symbol;
@@ -81,7 +90,11 @@ function showLetter(index, announce = true) {
   previous.disabled = offset === 0;
   next.disabled = offset === currentCardIds.length - 1;
   setCardExpanded(false);
-  if (announce) announcement.textContent = position;
+  playLetterButton.setAttribute('aria-label', `Произношение буквы ${name}`);
+  if (announce) {
+    announcement.textContent = position;
+    pronounceLetter(index, true);
+  }
 }
 
 card.addEventListener('click', () => setCardExpanded(details.hidden));
