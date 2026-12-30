@@ -40,8 +40,12 @@ function arabicText(text, tag = 'span') {
 function renderHome() {
   const hard = hardLetters(progress);
   const continueButton = byId('continue-learning');
-  continueButton.textContent = progress.quiz ? 'Продолжить тест'
+  const continueLabel = progress.quiz ? 'Продолжить тест'
     : progress.passed === LESSON_COUNT ? 'Открыть первые слова' : `Начать урок ${progress.passed + 1}`;
+  const arrow = document.createElement('span');
+  arrow.setAttribute('aria-hidden', 'true');
+  arrow.textContent = '→';
+  continueButton.replaceChildren(continueLabel, arrow);
 
   byId('mastered-count').textContent = `${progress.passed * LETTERS_PER_LESSON} из ${letters.length}`;
   byId('streak-count').textContent = currentStreak(progress.activity);

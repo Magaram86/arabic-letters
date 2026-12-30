@@ -4,49 +4,82 @@
   const root = document.documentElement;
   const systemTheme = matchMedia('(prefers-color-scheme: dark)');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  const key = 'arabic-theme';
-  let preference = null;
-  let transition = null;
-  let button;
+  const key = 'arabic-appearance';
+  const defaults = { mode: 'system', palette: 'forest', letter: 'auto', color: '#ca7519' };
+  const options = {
+    mode: ['system', 'light', 'dark'],
+    palette: ['forest', 'cocoa', 'ocean', 'plum'],
+    letter: ['auto', 'gold', 'mint', 'sky', 'rose', 'custom'],
+  };
+  const settings = { ...defaults };
+  let transition;
 
   try {
-    const saved = localStorage.getItem(key);
-    if (saved === 'light' || saved === 'dark') preference = saved;
+    const legacy = localStorage.getItem('arabic-theme');
+    if (legacy === 'dark' || legacy === 'light') settings.mode = legacy;
+    const saved = JSON.parse(localStorage.getItem(key)) || {};
+    for (const [field, values] of Object.entries(options)) {
+      if (values.includes(saved[field])) settings[field] = saved[field];
+    }
+    if (/^#[0-9a-f]{6}$/i.test(saved.color)) settings.color = saved.color;
   } catch {
-    // The theme still works during the current visit.
+    // Appearance settings still work for the current visit.
   }
 
   function applyTheme() {
-    const theme = preference ?? (systemTheme.matches ? 'dark' : 'light');
-    root.dataset.theme = theme;
-    document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#111d1a' : '#f7f5ee';
-    button?.setAttribute('aria-pressed', String(theme === 'dark'));
+    root.dataset.theme = settings.mode === 'system' ? (systemTheme.matches ? 'dark' : 'light') : settings.mode;
+    root.dataset.palette = settings.palette;
+    root.dataset.letter = settings.letter;
+    root.style.setProperty('--custom-letter', settings.color);
+
+    const canvas = getComputedStyle(root).getPropertyValue('--canvas').trim();
+    if (canvas) document.querySelector('meta[name="theme-color"]').content = canvas;
+  }
+
+  function save() {
+    try {
+      localStorage.setItem(key, JSON.stringify(settings));
+    } catch {
+      // Keep new choices until the current visit ends.
+    }
   }
 
   applyTheme();
   systemTheme.addEventListener('change', () => {
-    if (!preference) applyTheme();
+    if (settings.mode === 'system') applyTheme();
   });
 
   document.addEventListener('DOMContentLoaded', () => {
-    button = document.querySelector('#theme-switch');
-    if (!button) return;
     applyTheme();
-    button.addEventListener('click', () => {
-      if (transition) return;
-      preference = root.dataset.theme === 'dark' ? 'light' : 'dark';
-      try {
-        localStorage.setItem(key, preference);
-      } catch {
-        // Keep the new setting until the page closes.
-      }
+    const dialog = document.querySelector('#appearance-dialog');
+    if (!dialog) return;
+    const customOption = document.querySelector('#custom-letter-option');
+    const customColor = document.querySelector('#custom-letter-color');
+
+    for (const input of dialog.querySelectorAll('input[type="radio"]')) {
+      input.checked = settings[input.name] === input.value;
+    }
+    customColor.value = settings.color;
+    customOption.hidden = settings.letter !== 'custom';
+
+    document.querySelector('#open-appearance').addEventListener('click', () => dialog.showModal());
+    dialog.addEventListener('change', ({ target }) => {
+      if (target.type !== 'radio') return;
+      settings[target.name] = target.value;
+      customOption.hidden = settings.letter !== 'custom';
+      save();
 
       if (document.startViewTransition && !motion.matches) {
-        transition = document.startViewTransition(() => applyTheme());
-        transition.finished.catch(() => applyTheme()).finally(() => { transition = null; });
+        transition?.skipTransition();
+        transition = document.startViewTransition(applyTheme);
       } else {
         applyTheme();
       }
     });
+    customColor.addEventListener('input', () => {
+      settings.color = customColor.value;
+      applyTheme();
+    });
+    customColor.addEventListener('change', save);
   });
 })();

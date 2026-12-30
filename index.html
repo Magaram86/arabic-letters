@@ -4,20 +4,20 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f5ee">
-  <script src="theme.js"></script>
+  <script src="theme.js?v=3"></script>
   <title>Арабский с букв</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=3">
   <script defer src="data.js"></script>
   <script defer src="learning.js"></script>
-  <script defer src="letter-audio.js"></script>
+  <script defer src="letter-audio.js?v=3"></script>
   <script defer src="cards.js"></script>
-  <script defer src="app.js"></script>
+  <script defer src="app.js?v=3"></script>
 </head>
 <body>
   <header class="site-header">
     <div class="brand"><span class="brand-mark arabic" lang="ar" dir="rtl" aria-hidden="true">ب</span> Арабский с букв</div>
-    <button class="theme-switch" id="theme-switch" type="button" aria-label="Тёмная тема" aria-pressed="false">
-      <span class="theme-track" aria-hidden="true"><span>☀</span><span>☾</span></span>
+    <button class="appearance-button" id="open-appearance" type="button" aria-haspopup="dialog">
+      <span class="appearance-icon" aria-hidden="true"></span> Оформление
     </button>
   </header>
 
@@ -29,17 +29,23 @@
 
   <main id="main">
     <div id="home-view" class="screen home-layout">
-      <section class="home-main" aria-labelledby="home-title">
-        <div class="home-intro">
-          <span class="hero-letter arabic" lang="ar" dir="rtl" aria-hidden="true">ض</span>
+      <section class="home-intro" aria-labelledby="home-title">
+        <div class="hero-copy">
           <h1 id="home-title" tabindex="-1">От букв к словам</h1>
-          <p>Освойте арабский алфавит за семь коротких уроков.</p>
+          <p>Четыре буквы за урок. Слушайте произношение и читайте первые слова.</p>
           <div class="home-actions">
-            <button class="primary-button" id="continue-learning" type="button">Начать урок 1</button>
+            <button class="primary-button" id="continue-learning" type="button">Начать урок 1 <span aria-hidden="true">→</span></button>
             <button class="text-button" id="review-shortcut" type="button" hidden>Повторить трудные</button>
           </div>
         </div>
-        <h2 class="section-title">Уроки</h2>
+        <div class="hero-art" dir="rtl" aria-hidden="true">
+          <span class="hero-tile hero-tile-alif arabic" lang="ar">ا</span>
+          <span class="hero-tile hero-tile-ba arabic" lang="ar">ب</span>
+          <span class="hero-tile hero-tile-ta arabic" lang="ar">ت</span>
+        </div>
+      </section>
+      <section class="home-main" aria-labelledby="lessons-title">
+        <h2 class="section-title" id="lessons-title">Уроки</h2>
         <ol id="lesson-list" class="lesson-list"></ol>
       </section>
       <aside class="progress-panel" aria-labelledby="progress-title">
@@ -154,6 +160,50 @@
   <footer class="site-footer">
     <a href="audio-credits.html">Источник озвучки</a>
   </footer>
+
+  <dialog id="appearance-dialog" class="appearance-dialog" aria-labelledby="appearance-title">
+    <form method="dialog" class="appearance-heading">
+      <h2 id="appearance-title">Оформление</h2>
+      <button class="close-appearance" type="submit" aria-label="Закрыть настройки">×</button>
+    </form>
+
+    <div class="appearance-preview" aria-hidden="true">
+      <span class="arabic" lang="ar" dir="rtl">ب</span>
+      <span>Предпросмотр карточки</span>
+    </div>
+
+    <fieldset class="appearance-group" id="mode-options">
+      <legend>Режим</legend>
+      <div class="appearance-options mode-options">
+        <label><input type="radio" name="mode" value="system"> <span>Как в системе</span></label>
+        <label><input type="radio" name="mode" value="light"> <span>Светлый</span></label>
+        <label><input type="radio" name="mode" value="dark"> <span>Тёмный</span></label>
+      </div>
+    </fieldset>
+
+    <fieldset class="appearance-group">
+      <legend>Палитра</legend>
+      <div class="appearance-options palette-options">
+        <label><input type="radio" name="palette" value="forest"> <span><i class="swatch forest"></i>Зелёный</span></label>
+        <label><input type="radio" name="palette" value="cocoa"> <span><i class="swatch cocoa"></i>Какао</span></label>
+        <label><input type="radio" name="palette" value="ocean"> <span><i class="swatch ocean"></i>Синий</span></label>
+        <label><input type="radio" name="palette" value="plum"> <span><i class="swatch plum"></i>Сливовый</span></label>
+      </div>
+    </fieldset>
+
+    <fieldset class="appearance-group">
+      <legend>Цвет арабских букв</legend>
+      <div class="appearance-options letter-options">
+        <label><input type="radio" name="letter" value="auto"> <span>По теме</span></label>
+        <label><input type="radio" name="letter" value="gold"> <span><i class="swatch gold"></i>Золото</span></label>
+        <label><input type="radio" name="letter" value="mint"> <span><i class="swatch mint"></i>Мята</span></label>
+        <label><input type="radio" name="letter" value="sky"> <span><i class="swatch sky"></i>Небо</span></label>
+        <label><input type="radio" name="letter" value="rose"> <span><i class="swatch rose"></i>Роза</span></label>
+        <label><input type="radio" name="letter" value="custom"> <span>Свой цвет</span></label>
+      </div>
+      <label id="custom-letter-option" class="custom-letter-option" hidden>Выбрать оттенок <input type="color" id="custom-letter-color" value="#ca7519"></label>
+    </fieldset>
+  </dialog>
 
   <dialog id="reset-dialog" aria-labelledby="reset-title">
     <form method="dialog">

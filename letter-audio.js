@@ -25,7 +25,7 @@ function stopLetterAudio() {
 function pronounceLetter(index, automatic = false) {
   stopLetterAudio();
   if (automatic && !autoplayCheckbox.checked) return;
-  const player = new Audio(`audio/${String(index + 1).padStart(2, '0')}.mp3`);
+  const player = new Audio(`audio/${String(index + 1).padStart(2, '0')}.mp3?v=3`);
   letterPlayer = player;
 
   player.addEventListener('playing', () => {
