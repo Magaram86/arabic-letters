@@ -1120,3 +1120,135 @@ body {
   .brand-mark { flex: 0 0 32px; width: 32px; height: 32px; }
   .appearance-button { padding-inline: 8px; }
 }
+
+.card-harakat {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 6px;
+}
+
+.harakat-intro p {
+  margin-block: 10px 19px;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.harakat-layout {
+  display: grid;
+  gap: 18px;
+  align-items: start;
+}
+
+.harakat-stage {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  min-height: 218px;
+  padding: 18px 10px;
+  border: 1px solid #fff4d244;
+  border-radius: 22px;
+  background: radial-gradient(ellipse at 82% 10%, var(--forest-light), var(--forest) 78%);
+  box-shadow: var(--shadow);
+  color: var(--on-forest);
+  text-align: center;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.harakat-glyph {
+  display: block;
+  padding: 4px 0;
+  color: var(--letter-card);
+  font-size: clamp(72px, 22vw, 106px);
+  line-height: 1.37;
+}
+
+.harakat-controls {
+  min-width: 0;
+  padding: 15px;
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  background: var(--surface);
+}
+
+.harakat-letter-label { display: block; margin-bottom: 5px; font-size: 14px; font-weight: 740; }
+
+#harakat-letter {
+  width: 100%;
+  min-height: 44px;
+  padding-inline: 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface-soft);
+  color: var(--ink);
+  font: inherit;
+}
+
+.harakat-mark-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.harakat-mark-grid label { position: relative; display: grid; min-width: 0; cursor: pointer; }
+
+.harakat-mark-grid input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.harakat-mark-grid label > span {
+  display: grid;
+  min-height: 61px;
+  justify-items: center;
+  align-content: center;
+  padding: 2px 3px 4px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.25;
+}
+
+.harakat-mark-grid .arabic { color: var(--letter-paper); font-size: 26px; font-weight: 400; }
+
+.harakat-mark-grid input:checked + span {
+  border-color: var(--teal);
+  box-shadow: inset 0 0 0 1px var(--teal);
+  background: var(--surface-soft);
+  font-weight: 750;
+}
+
+.harakat-mark-grid input:focus-visible + span {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+#shadda-vowels .arabic { font-size: 18px; font-weight: 400; }
+.harakat-note { margin-top: 10px; color: var(--muted); line-height: 1.5; }
+
+@media (min-width: 760px) {
+  .harakat-layout { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  .harakat-controls { padding: 20px; }
+  .harakat-stage { min-height: 257px; }
+}
+
+@media (max-width: 430px) {
+  .site-nav { gap: 1px; }
+  .site-nav button { padding-inline: 8px; font-size: 14px; }
+  .site-nav button::after { inset-inline: 7px; }
+}
+
+@media (max-width: 759px) {
+  .harakat-layout { gap: 12px; }
+  .harakat-stage { min-height: 165px; padding-block: 9px; }
+  .harakat-glyph { font-size: clamp(63px, 18vw, 82px); }
+  .harakat-note { margin-top: 0; }
+}

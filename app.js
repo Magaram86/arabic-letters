@@ -1,7 +1,7 @@
 'use strict';
 
 const byId = id => document.getElementById(id);
-const viewNames = ['home', 'cards', 'quiz', 'result', 'words', 'practice'];
+const viewNames = ['home', 'cards', 'quiz', 'result', 'harakat', 'words', 'practice'];
 let progress = loadProgress();
 let currentView = 'home';
 let practice = null;
@@ -17,9 +17,10 @@ function saveProgress() {
 
 function showView(view, section, heading) {
   if (view !== 'cards') stopLetterAudio();
+  if (view !== 'harakat') stopHarakatAudio();
   currentView = view;
   for (const name of viewNames) byId(name + '-view').hidden = name !== view;
-  for (const name of ['home', 'alphabet', 'words']) {
+  for (const name of ['home', 'alphabet', 'harakat', 'words']) {
     const button = byId('open-' + name);
     if (name === section) button.setAttribute('aria-current', 'page');
     else button.removeAttribute('aria-current');
@@ -286,6 +287,8 @@ function renderPractice() {
 
 byId('open-home').addEventListener('click', () => openHome());
 byId('open-alphabet').addEventListener('click', () => openCards());
+byId('open-harakat').addEventListener('click', () => openHarakat());
+byId('card-harakat').addEventListener('click', () => openHarakat(activeIndex));
 byId('open-words').addEventListener('click', openWords);
 byId('result-home').addEventListener('click', () => openHome());
 byId('continue-learning').addEventListener('click', () => {
@@ -334,7 +337,10 @@ byId('reset-dialog').addEventListener('close', event => {
   openHome();
 });
 document.addEventListener('visibilitychange', () => {
-  if (document.hidden) stopLetterAudio();
+  if (document.hidden) {
+    stopLetterAudio();
+    stopHarakatAudio();
+  }
 });
 window.addEventListener('focus', () => {
   if (currentView === 'home') byId('streak-count').textContent = currentStreak(progress.activity);

@@ -6,12 +6,14 @@
   <meta name="theme-color" content="#f7f5ee">
   <script src="theme.js?v=3"></script>
   <title>Арабский с букв</title>
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
   <script defer src="data.js"></script>
   <script defer src="learning.js"></script>
   <script defer src="letter-audio.js?v=3"></script>
   <script defer src="cards.js"></script>
-  <script defer src="app.js?v=3"></script>
+  <script defer src="harakat-audio.js?v=4"></script>
+  <script defer src="harakat.js?v=4"></script>
+  <script defer src="app.js?v=4"></script>
 </head>
 <body>
   <header class="site-header">
@@ -24,6 +26,7 @@
   <nav class="site-nav" aria-label="Разделы приложения">
     <button id="open-home" type="button" aria-current="page">Уроки</button>
     <button id="open-alphabet" type="button">Алфавит</button>
+    <button id="open-harakat" type="button">Огласовки</button>
     <button id="open-words" type="button">Слова</button>
   </nav>
 
@@ -100,6 +103,7 @@
           <button id="previous" type="button"><span aria-hidden="true">←</span> Назад</button>
           <button id="next" type="button">Далее <span aria-hidden="true">→</span></button>
         </nav>
+        <button class="text-button card-harakat" id="card-harakat" type="button">Добавить огласовку <span aria-hidden="true">→</span></button>
         <button class="primary-button start-test" id="start-test" type="button" hidden>Начать тест · 12 вопросов</button>
         <p class="visually-hidden" id="announcement" role="status"></p>
       </section>
@@ -129,6 +133,47 @@
       <p id="result-note"></p>
       <button class="primary-button" id="result-next" type="button"></button>
       <button class="text-button" id="result-home" type="button">К списку уроков</button>
+    </section>
+
+    <section id="harakat-view" class="screen" aria-labelledby="harakat-title" hidden>
+      <header class="harakat-intro">
+        <h1 id="harakat-title" tabindex="-1">Огласовки</h1>
+        <p>Выберите букву и знак, затем послушайте, как меняется чтение.</p>
+      </header>
+
+      <div class="harakat-layout">
+        <div class="harakat-player">
+          <div class="harakat-stage">
+            <span id="harakat-selected-label"></span>
+            <span class="arabic harakat-glyph" id="harakat-glyph" lang="ar" dir="rtl"></span>
+            <span id="harakat-reading"></span>
+          </div>
+          <div class="pronunciation-bar">
+            <button id="harakat-play" class="listen-button" type="button">
+              <span class="sound-icon" aria-hidden="true"></span>
+              <span id="harakat-play-label">Послушать</span>
+            </button>
+            <button id="harakat-example" class="secondary-button" type="button" hidden>Послушать пример с Ба</button>
+          </div>
+          <p id="harakat-message" class="audio-error" role="status" hidden></p>
+        </div>
+
+        <div class="harakat-controls">
+          <label class="harakat-letter-label" for="harakat-letter">Буква</label>
+          <select id="harakat-letter"></select>
+
+          <fieldset id="harakat-marks" class="appearance-group">
+            <legend>Знак</legend>
+            <div class="harakat-mark-grid" id="harakat-mark-options"></div>
+          </fieldset>
+
+          <fieldset id="shadda-vowels" class="appearance-group" hidden>
+            <legend>Гласный после удвоения</legend>
+            <div class="appearance-options mode-options" id="shadda-vowel-options"></div>
+          </fieldset>
+        </div>
+        <p id="harakat-note" class="harakat-note"></p>
+      </div>
     </section>
 
     <section id="words-view" class="screen words-screen" aria-labelledby="words-title" hidden>
