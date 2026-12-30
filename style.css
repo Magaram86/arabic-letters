@@ -933,9 +933,9 @@ body {
   z-index: -1;
   inset: 0;
   background:
-    repeating-linear-gradient(45deg, transparent 0 23px, #fff4d21a 24px, transparent 25px 48px),
-    repeating-linear-gradient(-45deg, transparent 0 23px, #fff4d21a 24px, transparent 25px 48px);
-  mask-image: linear-gradient(90deg, transparent 28%, #000 100%);
+    linear-gradient(90deg, var(--forest) 2%, color-mix(in srgb, var(--forest) 92%, transparent) 32%,
+      color-mix(in srgb, var(--forest) 22%, transparent) 80%, #120f0c18),
+    url("assets/mosque-dusk.webp") center 48% / cover no-repeat;
   content: "";
 }
 
@@ -959,33 +959,45 @@ body {
 .home-intro .primary-button span { font-size: 20px; line-height: 1; }
 
 .hero-art {
-  position: absolute;
-  inset: auto -30px -50px auto;
-  width: 242px;
-  height: 166px;
-  opacity: .44;
-  pointer-events: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  justify-self: end;
+  width: min(100%, 252px);
+  gap: 10px;
 }
 
 .hero-tile {
-  position: absolute;
   display: grid;
-  width: 93px;
-  height: 120px;
+  min-width: 0;
+  height: 83px;
   place-items: center;
+  padding: 0;
   border: 1px solid #fff4d275;
-  border-radius: 48px 48px 16px 16px;
-  background: linear-gradient(135deg, #fff3d436, #fff3d409);
+  border-radius: 40px 40px 14px 14px;
+  background: linear-gradient(145deg, #fff5dc33, #24191340);
   color: var(--letter-card);
-  font-size: 60px;
+  font-size: 47px;
   line-height: 1;
-  pointer-events: auto;
-  box-shadow: 0 12px 34px #0003, inset 0 0 0 5px #fff3d412;
+  box-shadow: inset 0 0 0 4px #fff3d416, 0 10px 24px #0004;
+  touch-action: manipulation;
+  transition: background-color 200ms ease, box-shadow 230ms ease, border-color 200ms ease;
 }
 
-.hero-tile-alif { inset: 8px 5px auto auto; transform: rotate(15deg); }
-.hero-tile-ba { inset: 8px 64px auto auto; z-index: 1; transform: translateY(-18px); }
-.hero-tile-ta { inset: 8px 122px auto auto; transform: rotate(-15deg); }
+.hero-tile > span { display: block; pointer-events: none; }
+.hero-tile:focus-visible { outline-color: var(--on-forest); }
+
+@media (hover: hover) {
+  .hero-tile:hover {
+    border-color: var(--on-forest);
+    background-color: #fff3d422;
+  }
+}
+
+.hero-tile:active { background-color: #fff3d43d; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-tile:active > span { transform: translateY(3px) scale(.93); }
+}
 
 .home-main .section-title { margin-top: 0; }
 .home-main .lesson-row:not(:disabled) { box-shadow: 0 4px 12px #00000008; }
@@ -1123,21 +1135,18 @@ body {
   .home-layout { grid-template-columns: minmax(0, 1.7fr) minmax(230px, 1fr); }
   .home-intro { grid-column: 1 / -1; min-height: 343px; }
   .hero-art {
-    inset: 50% 7% auto auto;
-    width: 360px;
-    height: 180px;
-    opacity: 1;
-    transform: translateY(-50%);
+    position: absolute;
+    right: 6%;
+    bottom: 36px;
+    width: clamp(266px, 30vw, 355px);
+    gap: 14px;
   }
-  .hero-tile { width: 145px; height: 182px; font-size: 96px; border-radius: 76px 76px 23px 23px; }
-  .hero-tile-alif { right: 4px; }
-  .hero-tile-ba { right: 95px; }
-  .hero-tile-ta { right: 187px; }
+  .hero-tile { height: 124px; font-size: 71px; border-radius: 56px 56px 18px 18px; }
   .lesson-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (min-width: 760px) and (max-width: 880px) {
-  .hero-art { right: 2%; transform: translateY(-50%) scale(.8); transform-origin: right center; }
+  .hero-art { right: 4%; }
 }
 
 @media (max-width: 430px) {
@@ -1278,46 +1287,13 @@ body {
   .harakat-note { margin-top: 0; }
 }
 
-.hero-tile {
-  padding: 0;
-  touch-action: manipulation;
-  transition: background-color 200ms ease, box-shadow 230ms ease, border-color 200ms ease;
-}
-
-.hero-tile > span { display: block; pointer-events: none; }
-
-.hero-tile:focus-visible {
-  z-index: 3;
-  outline-color: var(--on-forest);
-}
-
-@media (hover: hover) {
-  .hero-tile:hover {
-    z-index: 2;
-    border-color: var(--on-forest);
-    background-color: #fff3d422;
-    box-shadow: 0 15px 32px #0004, inset 0 0 0 5px #fff3d424;
-  }
-}
-
-.hero-tile:active { background-color: #fff3d43d; }
-
 @media (max-width: 759px) {
-  .home-intro { gap: 5px; }
-  .hero-art {
-    position: relative;
-    inset: auto;
-    justify-self: end;
-    width: 215px;
-    max-width: 100%;
-    height: 110px;
-    margin-right: 1px;
-    opacity: 1;
+  .home-intro { gap: 18px; }
+  .home-intro::before {
+    background:
+      linear-gradient(180deg, color-mix(in srgb, var(--forest) 78%, transparent), color-mix(in srgb, var(--forest) 29%, transparent) 100%),
+      url("assets/mosque-dusk.webp") 88% 55% / cover no-repeat;
   }
-  .hero-tile { width: 78px; height: 86px; font-size: 49px; border-radius: 40px 40px 14px 14px; }
-  .hero-tile-alif { inset: 14px 5px auto auto; }
-  .hero-tile-ba { inset: 18px 62px auto auto; transform: translateY(-12px); }
-  .hero-tile-ta { inset: 14px 118px auto auto; }
 }
 
 .harakat-stage {
@@ -1349,13 +1325,3 @@ body {
 }
 
 .letter-stage .main-letter { grid-area: 1 / 1; }
-
-.hero-tile.is-bouncing {
-  z-index: 4;
-  border-color: var(--on-forest);
-  box-shadow: 0 20px 36px #0005, inset 0 0 0 6px #fff3d436;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .hero-tile:active { scale: .94; translate: 0 3px; }
-}

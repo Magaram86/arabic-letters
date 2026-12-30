@@ -310,26 +310,21 @@ function renderPractice() {
 }
 
 for (const tile of document.querySelectorAll('[data-hero-letter]')) {
+  const glyph = tile.firstElementChild;
   let bounce;
   tile.addEventListener('click', () => {
     if (!reducedMotion.matches) {
       bounce?.cancel();
-      tile.classList.add('is-bouncing');
-      const tilt = tile.classList.contains('hero-tile-ta') ? '-12deg' : '12deg';
-      const animation = tile.animate(
+      const tilt = tile.dataset.heroLetter === '2' ? '-10deg' : '10deg';
+      bounce = glyph.animate(
         [
-          { translate: '0 4px', rotate: '0deg', scale: .94, filter: 'brightness(1)' },
-          { translate: '0 -25px', rotate: tilt, scale: 1.16, filter: 'brightness(1.33)', offset: .38 },
-          { translate: '0 5px', rotate: '-4deg', scale: .98, filter: 'brightness(1.08)', offset: .73 },
-          { translate: '0 0', rotate: '0deg', scale: 1, filter: 'brightness(1)' },
+          { transform: 'translateY(3px) scale(.93)' },
+          { transform: `translateY(-21px) rotate(${tilt}) scale(1.17)`, offset: .36 },
+          { transform: 'translateY(3px) rotate(-3deg) scale(.97)', offset: .72 },
+          { transform: 'none' },
         ],
-        { duration: 630, easing: 'cubic-bezier(.22,.7,.25,1)' },
+        { duration: 600, easing: 'cubic-bezier(.22,.7,.25,1)' },
       );
-      bounce = animation;
-      const settle = () => {
-        if (bounce === animation) tile.classList.remove('is-bouncing');
-      };
-      animation.finished.then(settle, settle);
     }
     pronounceLetter(Number(tile.dataset.heroLetter));
   });
