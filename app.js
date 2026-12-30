@@ -4,6 +4,8 @@ const byId = id => document.getElementById(id);
 const viewNames = ['home', 'cards', 'quiz', 'result', 'harakat', 'words', 'practice'];
 const navSections = ['home', 'alphabet', 'harakat', 'words'];
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const sectionNav = document.querySelector('.site-nav');
+const navIndicator = sectionNav.querySelector('.nav-indicator');
 let viewAnimation;
 let progress = loadProgress();
 let currentView = 'home';
@@ -18,6 +20,13 @@ function saveProgress() {
   }
 }
 
+function alignNavIndicator() {
+  const selected = sectionNav.querySelector('[aria-current="page"]');
+  if (!selected) return;
+  navIndicator.style.setProperty('--indicator-left', `${selected.offsetLeft + 7}px`);
+  navIndicator.style.setProperty('--indicator-width', `${selected.offsetWidth - 14}px`);
+}
+
 function showView(view, section, heading) {
   if (view !== 'cards') stopLetterAudio();
   if (view !== 'harakat') stopHarakatAudio();
@@ -30,6 +39,7 @@ function showView(view, section, heading) {
     if (name === section) button.setAttribute('aria-current', 'page');
     else button.removeAttribute('aria-current');
   }
+  alignNavIndicator();
   if (heading) byId(heading).focus({ preventScroll: true });
   window.scrollTo(0, 0);
   viewAnimation?.cancel();
@@ -85,6 +95,7 @@ function renderHome() {
     status.textContent = lesson < progress.passed ? 'Пройден' : button.disabled ? 'Закрыт' : 'Можно начать';
     button.append(name, status, symbols);
     button.addEventListener('click', () => openLesson(lesson));
+    row.style.setProperty('--lesson-order', lesson);
     row.append(button);
     return row;
   });
@@ -299,19 +310,34 @@ function renderPractice() {
 }
 
 for (const tile of document.querySelectorAll('[data-hero-letter]')) {
-  let animation;
+  let bounce;
   tile.addEventListener('click', () => {
     if (!reducedMotion.matches) {
-      animation?.cancel();
-      animation = tile.firstElementChild.animate(
-        [{ transform: 'none' }, { transform: 'translateY(-15px) scale(1.22) rotate(-8deg)', offset: .36 },
-          { transform: 'translateY(3px) scale(.96) rotate(3deg)', offset: .73 }, { transform: 'none' }],
-        { duration: 550, easing: 'cubic-bezier(.2,.7,.25,1)' },
+      bounce?.cancel();
+      tile.classList.add('is-bouncing');
+      const tilt = tile.classList.contains('hero-tile-ta') ? '-12deg' : '12deg';
+      const animation = tile.animate(
+        [
+          { translate: '0 4px', rotate: '0deg', scale: .94, filter: 'brightness(1)' },
+          { translate: '0 -25px', rotate: tilt, scale: 1.16, filter: 'brightness(1.33)', offset: .38 },
+          { translate: '0 5px', rotate: '-4deg', scale: .98, filter: 'brightness(1.08)', offset: .73 },
+          { translate: '0 0', rotate: '0deg', scale: 1, filter: 'brightness(1)' },
+        ],
+        { duration: 630, easing: 'cubic-bezier(.22,.7,.25,1)' },
       );
+      bounce = animation;
+      const settle = () => {
+        if (bounce === animation) tile.classList.remove('is-bouncing');
+      };
+      animation.finished.then(settle, settle);
     }
     pronounceLetter(Number(tile.dataset.heroLetter));
   });
 }
+
+const navResize = new ResizeObserver(alignNavIndicator);
+navResize.observe(sectionNav);
+for (const button of sectionNav.querySelectorAll('button')) navResize.observe(button);
 
 byId('open-home').addEventListener('click', () => openHome());
 byId('open-alphabet').addEventListener('click', () => openCards());

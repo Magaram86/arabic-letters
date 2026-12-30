@@ -18,6 +18,7 @@ let activeIndex = 0;
 let currentCardIds = allLetterIds;
 const cardMotion = matchMedia('(prefers-reduced-motion: reduce)');
 let letterAnimation;
+let outgoingLetter;
 
 const alphabetButtons = letters.map(({ symbol }, index) => {
   const button = document.createElement('button');
@@ -27,7 +28,7 @@ const alphabetButtons = letters.map(({ symbol }, index) => {
   button.dir = 'rtl';
   button.textContent = symbol;
   button.addEventListener('click', () => {
-    openCards(allLetterIds, index);
+    showLetter(index);
     card.focus({ preventScroll: true });
     card.scrollIntoView({ block: 'center' });
   });
@@ -46,18 +47,37 @@ function setCardRange(ids, index) {
   showLetter(index, false);
 }
 
+function slideLetter(direction) {
+  letterAnimation?.cancel();
+  outgoingLetter?.remove();
+  outgoingLetter = null;
+  if (!direction || cardMotion.matches) return;
+
+  const outgoing = mainLetter.cloneNode(true);
+  outgoing.removeAttribute('id');
+  outgoing.setAttribute('aria-hidden', 'true');
+  mainLetter.before(outgoing);
+  outgoingLetter = outgoing;
+  const offset = direction * 66;
+  const exit = outgoing.animate(
+    [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: `translateX(${-offset}px) scale(.93)` }],
+    { duration: 245, easing: 'cubic-bezier(.4,0,.7,1)', fill: 'both' },
+  );
+  exit.finished.then(() => outgoing.remove(), () => outgoing.remove());
+  letterAnimation = mainLetter.animate(
+    [{ opacity: 0, transform: `translateX(${offset}px) scale(.95)` },
+      { opacity: 1, transform: `translateX(${-direction * 4}px)`, offset: .78 },
+      { opacity: 1, transform: 'none' }],
+    { duration: 385, easing: 'cubic-bezier(.19,.75,.22,1)' },
+  );
+}
+
 function showLetter(index, announce = true) {
   const oldButton = alphabetButtons[activeIndex];
+  slideLetter(announce ? Math.sign(index - activeIndex) : 0);
   activeIndex = index;
   const { symbol, name, joinsNext } = letters[index];
 
-  if (announce && !cardMotion.matches) {
-    letterAnimation?.cancel();
-    letterAnimation = mainLetter.animate(
-      [{ opacity: 0.25, transform: 'translateY(12px) scale(.93)' }, { opacity: 1, transform: 'none' }],
-      { duration: 300, easing: 'cubic-bezier(.2,.8,.2,1)' },
-    );
-  }
   oldButton.removeAttribute('aria-current');
   alphabetButtons[index].setAttribute('aria-current', 'true');
   mainLetter.textContent = symbol;

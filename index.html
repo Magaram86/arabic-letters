@@ -6,14 +6,14 @@
   <meta name="theme-color" content="#f7f5ee">
   <script src="theme.js?v=3"></script>
   <title>Арабский с букв</title>
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="style.css?v=6">
   <script defer src="data.js"></script>
   <script defer src="learning.js"></script>
   <script defer src="letter-audio.js?v=3"></script>
-  <script defer src="cards.js"></script>
+  <script defer src="cards.js?v=6"></script>
   <script defer src="harakat-audio.js?v=5"></script>
-  <script defer src="harakat.js?v=5"></script>
-  <script defer src="app.js?v=5"></script>
+  <script defer src="harakat.js?v=6"></script>
+  <script defer src="app.js?v=6"></script>
 </head>
 <body>
   <header class="site-header">
@@ -28,6 +28,7 @@
     <button id="open-alphabet" type="button">Алфавит</button>
     <button id="open-harakat" type="button">Огласовки</button>
     <button id="open-words" type="button">Слова</button>
+    <span class="nav-indicator" aria-hidden="true"></span>
   </nav>
 
   <main id="main">
@@ -78,7 +79,9 @@
         </div>
 
         <button class="letter-card" id="letter-card" type="button" aria-expanded="false" aria-controls="letter-details">
-          <span class="arabic main-letter" id="main-letter" lang="ar" dir="rtl">ا</span>
+          <span class="letter-stage">
+            <span class="arabic main-letter" id="main-letter" lang="ar" dir="rtl">ا</span>
+          </span>
           <span class="card-action" id="card-action">Показать название и формы</span>
         </button>
         <div class="pronunciation-bar">

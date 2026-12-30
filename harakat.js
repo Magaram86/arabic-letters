@@ -23,6 +23,7 @@ let harakatChoice = 'fatha';
 let shaddaVowel = 'fatha';
 let harakatPlayer = null;
 let harakatStopTimer;
+let harakatGlyphAnimation;
 
 function harakatOptions(container, options, name, selected) {
   for (const [value, { label, sign }] of Object.entries(options)) {
@@ -132,7 +133,18 @@ function renderHarakat() {
 
   document.querySelector('#shadda-vowels').hidden = mark !== 'shadda';
   document.querySelector('#harakat-selected-label').textContent = `${name} · ${info.label}`;
-  document.querySelector('#harakat-glyph').textContent = harakatGlyph(symbol, mark, clip);
+  const glyph = document.querySelector('#harakat-glyph');
+  const text = harakatGlyph(symbol, mark, clip);
+  if (glyph.textContent !== text) {
+    glyph.textContent = text;
+    harakatGlyphAnimation?.cancel();
+    if (!document.querySelector('#harakat-view').hidden && !reducedMotion.matches) {
+      harakatGlyphAnimation = glyph.animate(
+        [{ opacity: .35, scale: .9, translate: '0 5px' }, { opacity: 1, scale: 1, translate: '0 0' }],
+        { duration: 310, easing: 'cubic-bezier(.22,.75,.25,1)' },
+      );
+    }
+  }
   document.querySelector('#harakat-reading').textContent = info.sound;
   document.querySelector('#harakat-note').textContent = note.join(' ');
   document.querySelector('#harakat-example').hidden = Boolean(clip);
