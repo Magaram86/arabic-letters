@@ -110,6 +110,7 @@ button:disabled { cursor: default; }
 }
 
 main {
+  overflow-x: clip;
   max-width: 962px;
   margin-inline: auto;
   padding: 32px clamp(16px, 5vw, 42px) 48px;
@@ -711,7 +712,7 @@ dialog p { margin-top: 8px; }
 .audio-credits ol { padding-inline-start: 24px; line-height: 1.65; }
 .audio-credits ol a { overflow-wrap: anywhere; }
 
-.screen, .details, .feedback:not(:empty), .translation:not([hidden]) {
+.details, .feedback:not(:empty), .translation:not([hidden]) {
   animation: rise-in 260ms cubic-bezier(.2,.8,.2,1) both;
 }
 
@@ -954,6 +955,7 @@ body {
   color: var(--letter-card);
   font-size: 60px;
   line-height: 1;
+  pointer-events: auto;
   box-shadow: 0 12px 34px #0003, inset 0 0 0 5px #fff3d412;
 }
 
@@ -1251,4 +1253,68 @@ body {
   .harakat-stage { min-height: 165px; padding-block: 9px; }
   .harakat-glyph { font-size: clamp(63px, 18vw, 82px); }
   .harakat-note { margin-top: 0; }
+}
+
+.hero-tile {
+  padding: 0;
+  touch-action: manipulation;
+  transition: background-color 200ms ease, box-shadow 230ms ease, border-color 200ms ease;
+}
+
+.hero-tile > span { display: block; pointer-events: none; }
+
+.hero-tile:focus-visible {
+  z-index: 3;
+  outline-color: var(--on-forest);
+}
+
+@media (hover: hover) {
+  .hero-tile:hover {
+    z-index: 2;
+    border-color: var(--on-forest);
+    background-color: #fff3d422;
+    box-shadow: 0 15px 32px #0004, inset 0 0 0 5px #fff3d424;
+  }
+}
+
+.hero-tile:active { background-color: #fff3d43d; }
+
+@media (max-width: 759px) {
+  .home-intro { gap: 5px; }
+  .hero-art {
+    position: relative;
+    inset: auto;
+    justify-self: end;
+    width: 215px;
+    max-width: 100%;
+    height: 110px;
+    margin-right: 1px;
+    opacity: 1;
+  }
+  .hero-tile { width: 78px; height: 86px; font-size: 49px; border-radius: 40px 40px 14px 14px; }
+  .hero-tile-alif { inset: 14px 5px auto auto; }
+  .hero-tile-ba { inset: 18px 62px auto auto; transform: translateY(-12px); }
+  .hero-tile-ta { inset: 14px 118px auto auto; }
+}
+
+.harakat-stage {
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  align-content: stretch;
+  align-items: center;
+  row-gap: 12px;
+  padding-block: 16px;
+}
+
+#harakat-selected-label {
+  align-self: start;
+  padding: 4px 10px;
+  border-radius: 20px;
+  background: #ffffff16;
+}
+
+.harakat-glyph { padding-block: 24px 9px; }
+
+@media (max-width: 759px) {
+  .harakat-stage { min-height: 190px; row-gap: 8px; padding-block: 12px; }
+  .harakat-glyph { padding-block: 16px 5px; }
 }

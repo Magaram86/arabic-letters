@@ -2,6 +2,9 @@
 
 const byId = id => document.getElementById(id);
 const viewNames = ['home', 'cards', 'quiz', 'result', 'harakat', 'words', 'practice'];
+const navSections = ['home', 'alphabet', 'harakat', 'words'];
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let viewAnimation;
 let progress = loadProgress();
 let currentView = 'home';
 let practice = null;
@@ -18,15 +21,25 @@ function saveProgress() {
 function showView(view, section, heading) {
   if (view !== 'cards') stopLetterAudio();
   if (view !== 'harakat') stopHarakatAudio();
+  const previousSection = navSections.findIndex(name => byId('open-' + name).hasAttribute('aria-current'));
+  const direction = navSections.indexOf(section) - previousSection;
   currentView = view;
   for (const name of viewNames) byId(name + '-view').hidden = name !== view;
-  for (const name of ['home', 'alphabet', 'harakat', 'words']) {
+  for (const name of navSections) {
     const button = byId('open-' + name);
     if (name === section) button.setAttribute('aria-current', 'page');
     else button.removeAttribute('aria-current');
   }
   if (heading) byId(heading).focus({ preventScroll: true });
   window.scrollTo(0, 0);
+  viewAnimation?.cancel();
+  if (heading && !reducedMotion.matches) {
+    const from = direction ? `translateX(${Math.sign(direction) * 24}px)` : 'translateY(17px)';
+    viewAnimation = byId(view + '-view').animate(
+      [{ opacity: .25, transform: from }, { opacity: 1, transform: 'none' }],
+      { duration: 360, easing: 'cubic-bezier(.18,.75,.22,1)' },
+    );
+  }
 }
 
 function arabicText(text, tag = 'span') {
@@ -283,6 +296,21 @@ function renderPractice() {
   describeAnswer(byId('practice-feedback'), answer, id, true);
   byId('practice-next').hidden = !answered;
   byId('practice-next').textContent = practice.position + 1 === words.length ? 'К списку слов' : 'Следующее слово';
+}
+
+for (const tile of document.querySelectorAll('[data-hero-letter]')) {
+  let animation;
+  tile.addEventListener('click', () => {
+    if (!reducedMotion.matches) {
+      animation?.cancel();
+      animation = tile.firstElementChild.animate(
+        [{ transform: 'none' }, { transform: 'translateY(-15px) scale(1.22) rotate(-8deg)', offset: .36 },
+          { transform: 'translateY(3px) scale(.96) rotate(3deg)', offset: .73 }, { transform: 'none' }],
+        { duration: 550, easing: 'cubic-bezier(.2,.7,.25,1)' },
+      );
+    }
+    pronounceLetter(Number(tile.dataset.heroLetter));
+  });
 }
 
 byId('open-home').addEventListener('click', () => openHome());

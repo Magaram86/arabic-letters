@@ -22,6 +22,7 @@ const harakatMessage = document.querySelector('#harakat-message');
 let harakatChoice = 'fatha';
 let shaddaVowel = 'fatha';
 let harakatPlayer = null;
+let harakatStopTimer;
 
 function harakatOptions(container, options, name, selected) {
   for (const [value, { label, sign }] of Object.entries(options)) {
@@ -74,6 +75,7 @@ function harakatGlyph(symbol, mark, clip) {
 }
 
 function stopHarakatAudio() {
+  clearTimeout(harakatStopTimer);
   if (harakatPlayer) harakatPlayer.pause();
   harakatPlayer = null;
   harakatPlay.classList.remove('is-playing');
@@ -86,7 +88,7 @@ function pronounceHarakat() {
   const { key, clip } = harakatSelection();
   if (!clip) return;
   const [start, end] = clip;
-  const player = new Audio(`audio/harakat/${key}.mp3?v=4#t=${start},${end}`);
+  const player = new Audio(`audio/harakat/${key}.mp3?v=5#t=${start},${end}`);
   harakatPlayer = player;
 
   player.addEventListener('loadedmetadata', () => {
@@ -96,9 +98,17 @@ function pronounceHarakat() {
     if (harakatPlayer !== player) return;
     harakatPlay.classList.add('is-playing');
     harakatPlayLabel.textContent = 'Остановить';
+    clearTimeout(harakatStopTimer);
+    const remaining = end - Math.max(start, player.currentTime);
+    harakatStopTimer = setTimeout(() => {
+      if (harakatPlayer === player) stopHarakatAudio();
+    }, Math.max(0, remaining) * 1000);
   });
   player.addEventListener('timeupdate', () => {
     if (harakatPlayer === player && player.currentTime >= end) stopHarakatAudio();
+  });
+  player.addEventListener('waiting', () => {
+    if (harakatPlayer === player) clearTimeout(harakatStopTimer);
   });
   player.addEventListener('pause', () => {
     if (harakatPlayer === player) stopHarakatAudio();
