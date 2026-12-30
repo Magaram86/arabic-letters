@@ -920,24 +920,39 @@ body {
 .home-layout { gap: clamp(18px, 4vw, 29px); }
 
 .home-intro {
+  --hero-paper: color-mix(in srgb, var(--surface) 72%, #f3d9bd);
+  --hero-photo-tint: transparent;
   position: relative;
   min-height: 320px;
   display: grid;
   align-items: center;
   padding: clamp(22px, 5vw, 48px);
-  background: radial-gradient(ellipse at 84% 6%, var(--forest-light), var(--forest) 76%);
+  border-color: var(--line);
+  background: var(--hero-paper);
+  color: var(--ink);
 }
 
+:root[data-theme="dark"] .home-intro {
+  --hero-paper: color-mix(in srgb, var(--surface) 92%, #ac744b);
+  --hero-photo-tint: color-mix(in srgb, var(--hero-paper) 20%, transparent);
+}
+
+/* Mosque photograph by Stanislav Ferrao, https://unsplash.com/photos/hcSpSNscWfE */
 .home-intro::before {
   position: absolute;
   z-index: -1;
   inset: 0;
   background:
-    linear-gradient(90deg, var(--forest) 2%, color-mix(in srgb, var(--forest) 92%, transparent) 32%,
-      color-mix(in srgb, var(--forest) 22%, transparent) 80%, #120f0c18),
-    url("assets/mosque-dusk.webp") center 48% / cover no-repeat;
+    linear-gradient(90deg, var(--hero-paper) 0%, var(--hero-paper) 36%,
+      color-mix(in srgb, var(--hero-paper) 88%, transparent) 45%, transparent 76%),
+    linear-gradient(var(--hero-photo-tint), var(--hero-photo-tint)),
+    url("assets/mosque-warm-light.webp") right 61% / 65% auto no-repeat;
   content: "";
 }
+
+.home-intro p { color: var(--ink); }
+.home-intro .text-button { color: var(--teal); }
+.home-intro .text-button:focus-visible { outline-color: var(--focus); }
 
 .hero-copy { position: relative; z-index: 1; }
 
@@ -953,7 +968,9 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 13px;
-  color: #24231f;
+  border-color: var(--action);
+  background: var(--action);
+  color: var(--on-action);
 }
 
 .home-intro .primary-button span { font-size: 20px; line-height: 1; }
@@ -972,28 +989,28 @@ body {
   height: 83px;
   place-items: center;
   padding: 0;
-  border: 1px solid #fff4d275;
+  border: 1px solid var(--line);
   border-radius: 40px 40px 14px 14px;
-  background: linear-gradient(145deg, #fff5dc33, #24191340);
-  color: var(--letter-card);
+  background: color-mix(in srgb, var(--surface) 90%, transparent);
+  color: var(--letter-paper);
   font-size: 47px;
   line-height: 1;
-  box-shadow: inset 0 0 0 4px #fff3d416, 0 10px 24px #0004;
+  box-shadow: 0 8px 22px #4c27152b;
   touch-action: manipulation;
   transition: background-color 200ms ease, box-shadow 230ms ease, border-color 200ms ease;
 }
 
 .hero-tile > span { display: block; pointer-events: none; }
-.hero-tile:focus-visible { outline-color: var(--on-forest); }
+.hero-tile:focus-visible { outline-color: var(--focus); }
 
 @media (hover: hover) {
   .hero-tile:hover {
-    border-color: var(--on-forest);
-    background-color: #fff3d422;
+    border-color: var(--teal);
+    background-color: var(--surface);
   }
 }
 
-.hero-tile:active { background-color: #fff3d43d; }
+.hero-tile:active { background-color: var(--surface-soft); }
 
 @media (prefers-reduced-motion: no-preference) {
   .hero-tile:active > span { transform: translateY(3px) scale(.93); }
@@ -1291,8 +1308,11 @@ body {
   .home-intro { gap: 18px; }
   .home-intro::before {
     background:
-      linear-gradient(180deg, color-mix(in srgb, var(--forest) 78%, transparent), color-mix(in srgb, var(--forest) 29%, transparent) 100%),
-      url("assets/mosque-dusk.webp") 88% 55% / cover no-repeat;
+      linear-gradient(180deg, var(--hero-paper) 0%, var(--hero-paper) 31%,
+        color-mix(in srgb, var(--hero-paper) 92%, transparent) 47%,
+        color-mix(in srgb, var(--hero-paper) 36%, transparent) 69%, transparent 94%),
+      linear-gradient(var(--hero-photo-tint), var(--hero-photo-tint)),
+      url("assets/mosque-warm-light.webp") center bottom / 100% auto no-repeat;
   }
 }
 
